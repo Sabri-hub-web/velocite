@@ -1,0 +1,8 @@
+# Configuration de ruff (bonus) : le « correcteur d'orthographe » du code Python
+line-length = 100
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[lint]
+# E/W : style PEP 8 ; F : erreurs (variable inutilisée, import manquant…) ; I : ordre des imports
+select = ["E", "W", "F", "I"]

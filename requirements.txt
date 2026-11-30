@@ -1,8 +1,11 @@
-numpy
-pandas
-scikit-learn
-PyYAML
-fastapi
-uvicorn
-pytest
-httpx
+# Versions épinglées (==) : le projet s'installe à l'identique dans six mois.
+# Testé avec Python 3.12 (python:3.12-slim), novembre 2026.
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+PyYAML==6.0.4
+fastapi==0.165.0
+pydantic==2.14.4
+uvicorn==0.55.0
+pytest==9.2.0
+httpx==0.29.0
