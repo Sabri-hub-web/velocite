@@ -19,7 +19,7 @@ y = train["vide_dans_1h"]
 
 model = RandomForestClassifier(n_estimators=params["n_estimators"],
                                max_depth=params["max_depth"],
-                               random_state=params["seed"],     # graine : mêmes arbres à chaque fois
+                               random_state=params["seed"],  # graine : mêmes arbres
                                class_weight="balanced", n_jobs=-1)
 model.fit(X, y)
 

@@ -1,0 +1,9 @@
+# Bonus : à chaque « git commit », pre-commit lance ruff sur les fichiers modifiés.
+# Installation (une fois) :  pip install pre-commit  puis  pre-commit install
+# Lancer à la main sur tout le dépôt :  pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]

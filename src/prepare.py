@@ -25,7 +25,7 @@ df["jour_semaine"] = df["jour_semaine"].map(JOURS)
 df["evenement_arena"] = df["evenement_arena"].map(EVENEMENT)
 
 train, test = train_test_split(df, test_size=params["test_size"],
-                               random_state=params["seed"],      # graine : même découpage à chaque fois
+                               random_state=params["seed"],  # graine : même découpage
                                stratify=df["vide_dans_1h"])
 
 os.makedirs("data/processed", exist_ok=True)
