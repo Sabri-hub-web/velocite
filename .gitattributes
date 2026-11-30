@@ -1,0 +1,5 @@
+# Fins de ligne identiques sous Windows, macOS et Linux
+# (sinon l'empreinte md5 du CSV change et run.sh casse sous Linux/Docker/CI)
+*.csv -text
+*.md5 -text
+*.sh text eol=lf
