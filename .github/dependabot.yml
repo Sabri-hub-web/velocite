@@ -1,0 +1,12 @@
+# Bonus : Dependabot surveille les dépendances et ouvre une pull request quand une mise à jour
+# (souvent une faille de sécurité corrigée) est disponible. La CI vérifie alors que tout passe.
+version: 2
+updates:
+  - package-ecosystem: "pip"            # requirements.txt
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions" # les actions utilisées dans .github/workflows/
+    directory: "/"
+    schedule:
+      interval: "weekly"
