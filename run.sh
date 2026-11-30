@@ -3,6 +3,8 @@
 # Usage (depuis la racine du projet, environnement virtuel activé) :  ./run.sh
 # set -e : le script s'arrête à la première commande qui échoue (on ne livre pas un résultat faux)
 set -e
+# Accents lisibles dans tous les terminaux (Windows compris)
+export PYTHONIOENCODING=utf-8
 
 echo "== 1/5 Vérification des données (empreinte md5)"
 python src/verifier_donnees.py
