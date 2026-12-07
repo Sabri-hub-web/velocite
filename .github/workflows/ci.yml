@@ -1,0 +1,47 @@
+# Intégration continue de VéloCité
+# À chaque push et à chaque pull request, GitHub prend une machine neuve, installe le projet,
+# vérifie le style (ruff), lance la chaîne complète, les tests, puis construit l'image Docker.
+# Croix rouge = quelque chose est cassé ; coche verte = tout passe.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:        # bouton « Run workflow » dans l'onglet Actions
+
+jobs:
+  verifier:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Récupérer le code du dépôt
+        uses: actions/checkout@v7
+
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt ruff==0.17.6
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Chaîne complète (données, entraînement, évaluation, porte de qualité)
+        run: ./run.sh
+
+      - name: Tests
+        run: pytest -v
+
+      - name: Le dépôt est propre après run.sh (metrics.json identique)
+        run: git diff --exit-code
+
+      - name: Construire l'image Docker
+        run: docker build -t velocite:$(cat VERSION) .
+
+      - name: Lancer le conteneur, interroger /health et vérifier l'utilisateur
+        run: |
+          docker run -d --name api -p 8000:8000 velocite:$(cat VERSION)
+          curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/health
+          echo
+          test "$(docker exec api whoami)" = "velocite"
