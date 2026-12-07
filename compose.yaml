@@ -1,0 +1,18 @@
+# VéloCité avec Docker Compose : toute la configuration du service dans un fichier
+# Lancer  : VERSION=$(cat VERSION) docker compose up -d --build    -> image velocite:1.0.0
+# État    : docker compose ps          (colonne STATUS : healthy = /health répond)
+# Journaux: docker compose logs -f api
+# Arrêter : docker compose down
+services:
+  api:
+    build: .
+    image: velocite:${VERSION:-dev}   # étiquette de l'image = version ; sans VERSION : « dev »
+    ports:
+      - "8000:8000"                   # port de la machine : port du conteneur
+    restart: unless-stopped           # redémarre tout seul s'il plante
+    healthcheck:                      # Docker vérifie toutes les 30 s que /health répond
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s

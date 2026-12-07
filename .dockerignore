@@ -1,0 +1,11 @@
+# Ce qui ne doit PAS être envoyé à Docker pendant la construction de l'image
+.git/
+.github/
+.devcontainer/
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/
+tests/
+*.md
