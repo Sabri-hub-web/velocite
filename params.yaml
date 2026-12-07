@@ -1,4 +1,4 @@
-# Paramètres du projet (certains ne sont pas encore lus par le code : à vous de le voir)
+# Paramètres du projet : on change un réglage ici, jamais dans le code
 prepare:
   test_size: 0.2
   seed: 42
@@ -7,3 +7,13 @@ train:
   n_estimators: 200
   max_depth: 8
   seed: 42
+
+# Seuils de qualité : en dessous, run.sh s'arrête et le modèle n'est pas livré.
+# Justification (détaillée dans le README) :
+#  - roc_auc_min 0.85 : la règle naïve « peu de vélos = vide » atteint déjà 0.851 ;
+#    un modèle qui fait moins bien que cette règle ne sert à rien.
+#  - f1_min 0.55 : prédire « vide » à chaque fois donne F1 = 0.33 ; on exige nettement mieux
+#    (camion envoyé pour rien = coût, station vide non prévue = clients perdus).
+seuils:
+  roc_auc_min: 0.85
+  f1_min: 0.55
