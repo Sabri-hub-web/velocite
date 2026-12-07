@@ -1,0 +1,37 @@
+# Bonus : à chaque étiquette v* (v1.0.0, v1.1.0…), construit l'image et la publie sur
+# GitHub Container Registry (onglet « Packages » du dépôt). Jeton automatique, aucun secret à créer.
+name: Publier l'image (GHCR)
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write           # autorise GITHUB_TOKEN à publier dans ghcr.io
+
+jobs:
+  publier:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Entraîner le modèle (l'image en a besoin)
+        run: |
+          pip install -r requirements.txt
+          ./run.sh
+
+      - name: Se connecter à ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Construire et publier ghcr.io/<propriétaire>/velocite:<version>
+        run: |
+          IMAGE=ghcr.io/$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')/velocite
+          VERSION=$(cat VERSION)
+          docker build -t $IMAGE:$VERSION -t $IMAGE:latest .
+          docker push $IMAGE:$VERSION
+          docker push $IMAGE:latest
